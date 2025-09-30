@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body {
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to bottom, #08539f, #1e4b60);
+   
+    color: #ffffff; 
+}
+
+        .header {
+            background: #001F3F;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 31, 63, 0.2);
+        }
+        .header nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .header nav a:hover {
+            color: #04afff;
+        }
+        .header .max-w-6xl {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h1 {
+            margin-right: 2rem;
+        }
+        .spacer {
+            height: 50px;
+            background: #013a61;
+        }
+        .section-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            background: #2196dfc7;
+        }
+        .star, .code, .rocket {
+            position: absolute;
+            opacity: 0.7;
+        }
+        .star {
+            width: 10px;
+            height: 10px;
+            background: #0c5e85;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        .code {
+            width: 40px;
+            height: 40px;
+            background: url('https://img.icons8.com/ios-filled/50/E6F7FF/code.png');
+            background-size: cover;
+        }
+        .rocket {
+            width: 30px;
+            height: 60px;
+            background: url('https://img.icons8.com/ios-filled/50/E6F7FF/rocket.png');
+            background-size: cover;
+        }
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 31, 63, 0.2);
+            background: linear-gradient(45deg, #4DB8FF, #001F3F);
+            color: white;
+        }
+        .quiz-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .quiz-card:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0, 31, 63, 0.3), 0 0 20px #4DB8FF;
+        }
+        .success-message, .failure-message {
+            opacity: 0;
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #E6F7FF;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        .section-header {
+            background: #4DB8FF;
+            color: white;
+            padding: 0.5rem;
+            display: inline-block;
+            border-bottom: 3px solid #001F3F;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-2xl font-bold">Science Hub</h1>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#courses">Courses</a>
+                <a href="#community">Community</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Spacer -->
+    <div class="spacer"></div>
+
+    <!-- Hero Section -->
+   <section id="home" class="relative h-screen flex items-center justify-center">
+
+        <div class="section-bg">
+            <div class="star" id="star1"></div>
+            <div class="star" id="star2"></div>
+            <div class="star" id="star10"></div>
+            <div class="code" id="code1"></div>
+            <div class="rocket" id="rocket1"></div>
+        </div>
+        <div class="text-center text-[#001F3F] z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Science Hub – Learning Beyond the Classroom</h1>
+            <button class="bg-[#4DB8FF] text-white px-8 py-4 rounded-full text-lg hover:bg-[#001F3F] transition">Start Your Journey</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-[#E6F7FF] text-center relative">
+        <div class="section-bg">
+            <div class="star" id="star3"></div>
+            <div class="star" id="star11"></div>
+            <div class="code" id="code2"></div>
+            <div class="rocket" id="rocket2"></div>
+        </div>
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-header text-4xl font-bold">About Science Hub</h2>
+            <p class="text-lg text-[#001F3F]">
+                Science Hub is an interactive learning platform for school students. We connect science to real life through experiments, projects, and continuous support for both students and parents.
+            </p>
+        </div>
+    </section>
+
+    <!-- Courses & Experiments -->
+   <section id="about" class="py-16 bg-gradient-to-b from-[#001f3f] to-[#0ea2e6] text-center relative">
+        <div class="section-bg">
+            <div class="star" id="star4"></div>
+            <div class="star" id="star12"></div>
+            <div class="code" id="code3"></div>
+            <div class="rocket" id="rocket3"></div>
+        </div>
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-header text-4xl font-bold">Courses & Experiments</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card bg-[#4DB8FF] text-white p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold">🚀 Space & Astronomy</h3>
+                    <p>Explore the universe with hands-on experiments and videos.</p>
+                </div>
+                <div class="card bg-[#4DB8FF] text-white p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold">⚡ Electricity & Energy</h3>
+                    <p>Learn about circuits and renewable energy through interactive projects.</p>
+                </div>
+                <div class="card bg-[#4DB8FF] text-white p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold">🌱 Agriculture & Sustainability</h3>
+                    <p>Discover sustainable practices with real-world applications.</p>
+                </div>
+                <div class="card bg-[#4DB8FF] text-white p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold">💻 Coding & Robotics</h3>
+                    <p>Build and code your own robots with guided lessons. <br><em>Warning: Course devs may have an electric hover!</em></p>
+                </div>
+                <div class="card bg-[#4DB8FF] text-white p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold">🔬 Chemistry Experiments</h3>
+                    <p>Conduct safe and fun chemistry experiments at home.</p>
+                </div>
+                <div class="card bg-[#4DB8FF] text-white p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold">➗ Math Challenges</h3>
+                    <p>Solve exciting math problems with real-life scenarios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiments Section -->
+    <section id="experiments" class="py-16 bg-[#E6F7FF] relative">
+        <div class="section-bg">
+            <div class="star" id="star5"></div>
+            <div class="star" id="star13"></div>
+            <div class="code" id="code4"></div>
+            <div class="rocket" id="rocket4"></div>
+        </div>
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-header text-4xl font-bold">Study Experiments</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Hands-On Experiments</h3>
+                    <p class="text-lg">Dive into interactive experiments across various subjects. Follow step-by-step guides, watch instructional videos, and submit your results to earn badges!</p>
+                    <button class="mt-4 bg-[#4DB8FF] text-white px-6 py-2 rounded-full hover:bg-[#001F3F] transition">Explore Experiments</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Submit Your Work</h3>
+                    <p class="text-lg">Upload photos, videos, or written reports of your experiments to share with the community and track your progress.</p>
+                    <button class="mt-4 bg-[#4DB8FF] text-white px-6 py-2 rounded-full hover:bg-[#001F3F] transition">Submit Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quizzes & Progress Marks -->
+   <section id="home" class="relative h-screen flex items-center justify-center">
+
+        <div class="section-bg">
+            <div class="star" id="star6"></div>
+            <div class="star" id="star14"></div>
+            <div class="star" id="star18"></div>
+            <div class="code" id="code5"></div>
+            <div class="rocket" id="rocket5"></div>
+        </div>
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-header text-4xl font-bold">Quizzes & Progress</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="quiz-card bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Take a Quiz</h3>
+                    <p class="text-lg">Test your knowledge with fun and engaging quizzes. Earn prizes for success or get encouragement to try again!</p>
+                    <button class="mt-4 bg-[#4DB8FF] text-white px-6 py-2 rounded-full hover:bg-[#001F3F] transition">Start Quiz</button>
+                </div>
+                <div class="quiz-card bg-white p-6 rounded-lg shadow relative">
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Your Progress</h3>
+                    <p class="success-message text-lg">Success! You've earned a <strong>Star Explorer Badge</strong>!</p>
+                    <p class="failure-message text-lg mt-2">Missed a few? No worries, review the material and try again to unlock more rewards!</p>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mt-4">
+                        <div class="progress-bar bg-[#4DB8FF] h-4 rounded-full" style="width: 60%"></div>
+                    </div>
+                    <div class="confetti" id="confetti1"></div>
+                    <div class="confetti" id="confetti2"></div>
+                    <div class="confetti" id="confetti3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Progress Tracker -->
+    <section class="py-16 bg-[#E6F7FF] relative">
+        <div class="section-bg">
+            <div class="star" id="star7"></div>
+            <div class="star" id="star15"></div>
+            <div class="code" id="code6"></div>
+            <div class="rocket" id="rocket6"></div>
+        </div>
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-header text-4xl font-bold">Parent Dashboard</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Progress Tracking</h3>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <p class="text-lg">Your child just completed the <strong>Electricity Module</strong>!</p>
+                        <div class="w-full bg-gray-200 rounded-full h-4 mt-4">
+                            <div class="bg-[#4DB8FF] h-4 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Parent-Teacher Communication</h3>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <p class="text-lg">Send a message to your child's teacher or view updates.</p>
+                        <button class="mt-4 bg-[#4DB8FF] text-white px-6 py-2 rounded-full hover:bg-[#001F3F] transition">Contact Teacher</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="py-16 bg-[#E6F7FF] relative">
+        <div class="section-bg">
+            <div class="star" id="star8"></div>
+            <div class="star" id="star16"></div>
+            <div class="code" id="code7"></div>
+            <div class="rocket" id="rocket7"></div>
+        </div>
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-header text-4xl font-bold">Community Hub</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Student Forum</h3>
+                    <p class="text-lg">Share projects, ask questions, and collaborate with peers.</p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Science Challenges</h3>
+                    <p class="text-lg">Join the weekly challenges and climb the leaderboard!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Support -->
+    <section id="contact" class="py-16 bg-[#E6F7FF] relative">
+        <div class="section-bg">
+            <div class="star" id="star9"></div>
+            <div class="star" id="star17"></div>
+            <div class="code" id="code8"></div>
+            <div class="rocket" id="rocket8"></div>
+        </div>
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-header text-4xl font-bold">Contact & Support</h2>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-2xl font-bold text-[#001F3F] mb-4">Get in Touch</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" placeholder="Name" class="p-2 border rounded">
+                    <input type="email" placeholder="Email" class="p-2 border rounded">
+                    <textarea placeholder="Your Message" class="col-span-2 p-2 border rounded h-32"></textarea>
+                </div>
+                <button class="mt-4 bg-[#4DB8FF] text-white px-6 py-2 rounded-full hover:bg-[#001F3F] transition">Send</button>
+            </div>
+            <div class="mt-8">
+                <h3 class="text-2xl font-bold text-[#001F3F] mb-4">FAQs</h3>
+                <p class="text-lg">Find answers to common questions or reach out for support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-[#001F3F] text-white text-center">
+        <p>Science Hub – Inspiring the Next Generation of Scientists</p>
+    </footer>
+
+    <script>
+        // GSAP Animations for Background Elements
+        gsap.to("#star1", { x: 100, y: 100, repeat: -1, yoyo: true, duration: 3 });
+        gsap.to("#star2", { x: -100, y: -100, repeat: -1, yoyo: true, duration: 4 });
+        gsap.to("#star10", { x: 50, y: -50, repeat: -1, yoyo: true, duration: 3.5 });
+        gsap.to("#code1", { rotate: 360, repeat: -1, duration: 5 });
+        gsap.to("#rocket1", { y: -200, repeat: -1, duration: 5, ease: "power1.inOut" });
+        gsap.to("#star3", { x: 150, y: 50, repeat: -1, yoyo: true, duration: 3.5 });
+        gsap.to("#star11", { x: -150, y: -50, repeat: -1, yoyo: true, duration: 4 });
+        gsap.to("#code2", { rotate: -360, repeat: -1, duration: 6 });
+        gsap.to("#rocket2", { y: -150, repeat: -1, duration: 4, ease: "power1.inOut" });
+        gsap.to("#star4", { x: -120, y: 80, repeat: -1, yoyo: true, duration: 3 });
+        gsap.to("#star12", { x: 120, y: -80, repeat: -1, yoyo: true, duration: 3.7 });
+        gsap.to("#code3", { rotate: 360, repeat: -1, duration: 5 });
+        gsap.to("#rocket3", { y: -180, repeat: -1, duration: 4.5, ease: "power1.inOut" });
+        gsap.to("#star5", { x: 130, y: -90, repeat: -1, yoyo: true, duration: 3.2 });
+        gsap.to("#star13", { x: -130, y: 90, repeat: -1, yoyo: true, duration: 3.9 });
+        gsap.to("#code4", { rotate: -360, repeat: -1, duration: 5.5 });
+        gsap.to("#rocket4", { y: -170, repeat: -1, duration: 4.2, ease: "power1.inOut" });
+        gsap.to("#star6", { x: -110, y: 70, repeat: -1, yoyo: true, duration: 3.8 });
+        gsap.to("#star14", { x: 110, y: -70, repeat: -1, yoyo: true, duration: 4.1 });
+        gsap.to("#star18", { x: -50, y: 50, repeat: -1, yoyo: true, duration: 3.3, opacity: 0.5 });
+        gsap.to("#code5", { rotate: 360, repeat: -1, duration: 5.3 });
+        gsap.to("#rocket5", { y: -190, repeat: -1, duration: 4.7, ease: "power1.inOut" });
+        gsap.to("#star7", { x: 140, y: -80, repeat: -1, yoyo: true, duration: 3.4 });
+        gsap.to("#star15", { x: -140, y: 80, repeat: -1, yoyo: true, duration: 3.6 });
+        gsap.to("#code6", { rotate: -360, repeat: -1, duration: 5.7 });
+        gsap.to("#rocket6", { y: -160, repeat: -1, duration: 4.3, ease: "power1.inOut" });
+        gsap.to("#star8", { x: -130, y: 90, repeat: -1, yoyo: true, duration: 3.6 });
+        gsap.to("#star16", { x: 130, y: -90, repeat: -1, yoyo: true, duration: 3.8 });
+        gsap.to("#code7", { rotate: 360, repeat: -1, duration: 5.4 });
+        gsap.to("#rocket7", { y: -200, repeat: -1, duration: 4.8, ease: "power1.inOut" });
+        gsap.to("#star9", { x: 120, y: -70, repeat: -1, yoyo: true, duration: 3.9 });
+        gsap.to("#star17", { x: -120, y: 70, repeat: -1, yoyo: true, duration: 4.2 });
+        gsap.to("#code8", { rotate: -360, repeat: -1, duration: 5.6 });
+        gsap.to("#rocket8", { y: -180, repeat: -1, duration: 4.4, ease: "power1.inOut" });
+
+        // Quiz Section Animations (Progress Bar Animation Removed)
+        gsap.from(".quiz-card", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.3,
+            ease: "power2.out",
+            delay: 0.5
+        });
+        gsap.to(".success-message", {
+            opacity: 1,
+            scale: 1.2,
+            duration: 0.8,
+            ease: "elastic.out(1, 0.3)",
+            delay: 1.5,
+            onStart: () => {
+                // Confetti animation for success
+                gsap.to("#confetti1", { x: -50, y: -100, opacity: 1, duration: 1, ease: "power1.out" });
+                gsap.to("#confetti2", { x: 50, y: -80, opacity: 1, duration: 1, ease: "power1.out" });
+                gsap.to("#confetti3", { x: 0, y: -120, opacity: 1, duration: 1, ease: "power1.out" });
+                gsap.to(".confetti", { opacity: 0, duration: 0.5, delay: 1 });
+            }
+        });
+        gsap.to(".failure-message", {
+            opacity: 1,
+            x: [-10, 10, -10, 10, 0],
+            duration: 0.8,
+            ease: "power1.inOut",
+            delay: 2
+        });
+    </script>
+</body>
+</html>
